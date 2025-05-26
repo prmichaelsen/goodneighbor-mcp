@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "goodneighbor-mcp": {
+      "command": "node",
+      "args": ["build/index.js"],
+      "cwd": "/YOUR_CWD",
+      "env": {
+        "DEBUG_API_KEY": "YOUR_API_KEY",
+        "GOODNEIGHBOR_BASE_URL": "http://localhost:3001"
+      }
+    }
+  }
+}
