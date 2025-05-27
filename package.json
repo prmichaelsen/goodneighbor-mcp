@@ -8,20 +8,30 @@
     "goodneighbor-mcp": "build/index.js"
   },
   "scripts": {
-    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
-    "start": "node build/index.js",
-    "dev": "tsc && node build/index.js",
+    "build": "npx tsc && chmod +x build/index.js && chmod +x build/http-server.js",
+    "start": "node build/http-server.js",
+    "start:stdio": "node build/index.js",
+    "dev": "npx tsc && node build/http-server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["mcp", "goodneighbor", "api", "proxy"],
+  "keywords": [
+    "mcp",
+    "goodneighbor",
+    "api",
+    "proxy"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^0.6.0",
-    "axios": "^1.6.0"
+    "@types/cors": "^2.8.18",
+    "@types/express": "^5.0.2",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.8.3"
   }
 }

@@ -122,26 +122,87 @@ The server can proxy requests to any Good Neighbor API endpoint, including:
 - `profile-board/create` - Create profile boards
 - And any other API routes in the Good Neighbor application
 
-## Development
+## Deployment
 
-### Running the Server
+### Local Development
 
 ```bash
 # Set environment variables
 export DEBUG_API_KEY="your_debug_api_key"
 export GOODNEIGHBOR_BASE_URL="http://localhost:3001"
 
-# Run the server
-node build/index.js
+# Run the stdio server (for local MCP clients)
+npm run start:stdio
+
+# Or run the HTTP server (for remote access)
+npm run dev
+```
+
+### Google Cloud Run Deployment
+
+Deploy your MCP server to Google Cloud Run for remote access:
+
+#### Quick Deployment
+
+```bash
+# Make sure you have gcloud CLI and Docker installed
+./deploy-to-cloudrun.sh YOUR_PROJECT_ID
+```
+
+#### Manual Deployment
+
+See [CLOUD_RUN_DEPLOYMENT.md](./CLOUD_RUN_DEPLOYMENT.md) for detailed instructions.
+
+#### HTTP Endpoints (Cloud Run)
+
+When deployed to Cloud Run, the server provides:
+
+- **Health Check**: `https://your-service-url/health`
+- **MCP SSE Endpoint**: `https://your-service-url/sse`
+- **Service Info**: `https://your-service-url/`
+
+#### MCP Client Configuration (Remote)
+
+For remote MCP servers:
+
+```json
+{
+  "mcpServers": {
+    "goodneighbor": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch", "https://your-service-url/sse"]
+    }
+  }
+}
+```
+
+## Development
+
+### Running Locally
+
+The server supports both stdio (local) and HTTP/SSE (remote) transports:
+
+```bash
+# Build the project
+npm run build
+
+# Run stdio server (for local MCP clients)
+npm run start:stdio
+
+# Run HTTP server (for remote MCP clients)
+npm run start
 ```
 
 ### Testing
 
-The server runs on stdio and communicates via the MCP protocol. Connect it to an MCP client to test functionality.
+- **Local**: The stdio server communicates via the MCP protocol over stdin/stdout
+- **Remote**: The HTTP server provides SSE endpoints for remote MCP clients
+- Connect to an MCP client to test functionality
 
 ## Security
 
 - Never commit API keys to version control
 - Use environment variables for sensitive configuration
 - The DEBUG_API_KEY should only be used in development environments
+- For production Cloud Run deployments, use Google Secret Manager
 - Ensure the Good Neighbor application is running and accessible at the configured base URL
