@@ -78,16 +78,16 @@ gcloud config set project $PROJECT_ID
 # Enable required APIs
 print_info "Enabling required APIs..."
 gcloud services enable run.googleapis.com
-gcloud services enable containerregistry.googleapis.com
+gcloud services enable artifactregistry.googleapis.com
 
 # Build the Docker image
 print_info "Building Docker image..."
-IMAGE_URL="gcr.io/$PROJECT_ID/$SERVICE_NAME"
-docker build -t $IMAGE_URL .
+IMAGE_URL="us-docker.pkg.dev/$PROJECT_ID/gcr.io/$SERVICE_NAME"
+docker build --platform linux/amd64 -t $IMAGE_URL .
 print_success "Docker image built successfully"
 
-# Push the image to Google Container Registry
-print_info "Pushing image to Google Container Registry..."
+# Push the image to Google Artifact Registry
+print_info "Pushing image to Google Artifact Registry..."
 docker push $IMAGE_URL
 print_success "Image pushed successfully"
 

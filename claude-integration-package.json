@@ -1,0 +1,28 @@
+{
+  "name": "claude-goodneighbor-integration",
+  "version": "1.0.0",
+  "description": "Claude Anthropic API integration with Good Neighbor MCP Server",
+  "type": "module",
+  "main": "example-claude-integration.js",
+  "scripts": {
+    "start": "node example-claude-integration.js",
+    "test": "node example-claude-integration.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "@google-cloud/run": "^1.0.0",
+    "google-auth-library": "^9.0.0",
+    "googleapis": "^128.0.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.0"
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "mcp",
+    "google-cloud",
+    "good-neighbor"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

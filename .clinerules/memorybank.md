@@ -50,7 +50,26 @@
 - Automated deployment script with interactive configuration
 - Security best practices with Secret Manager integration
 
-## Recent Changes (2025-01-27)
+## Recent Changes (2025-05-27)
+- **Claude API Integration**: Added `/mcp/call` endpoint for direct Claude API integration
+- **Fixed TypeScript Errors**: Resolved all compilation issues in http-server.ts
+- **Comprehensive Testing**: Created full test suite with 7/7 tests passing
+- **SSE Endpoint**: Fixed Server-Sent Events endpoint for MCP protocol
+- **Documentation**: Created complete Claude + GCP integration guides
+- **Example Implementation**: Working Claude API client example with all tools
+
+## Claude API Integration (2025-05-27)
+- **New Endpoint**: `/mcp/call` - Direct API endpoint for Claude integration
+- **Tool Validation**: Proper parameter and tool name validation
+- **Error Handling**: Structured error responses for all scenarios
+- **Test Coverage**: Comprehensive test suite covering all endpoints
+- **Documentation Files**:
+  - `claude-api-gcp-integration.md` - Complete integration guide
+  - `claude-gcp-setup.md` - Alternative setup instructions
+  - `example-claude-integration.js` - Working client example
+  - `comprehensive-test.js` - Full test suite (7/7 tests passing)
+
+## Previous Changes (2025-01-27)
 - Updated package.json scripts to support both stdio and HTTP servers
 - Created comprehensive Cloud Run deployment guide
 - Added automated deployment script with interactive prompts

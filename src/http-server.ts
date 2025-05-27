@@ -7,7 +7,7 @@ import {
   ListToolsRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
 import axios from 'axios';
-import express, { Request, Response, NextFunction } from 'express';
+import express, { Request, Response } from 'express';
 import cors from 'cors';
 
 const DEBUG_API_KEY = process.env.DEBUG_API_KEY;
@@ -509,13 +509,184 @@ async function main() {
       transport: 'HTTP/SSE',
       endpoints: {
         health: '/health',
-        mcp: '/sse'
+        mcp: '/sse',
+        'mcp-call': '/mcp/call'
       }
     });
   });
 
+  // Direct MCP tool call endpoint for Claude API integration
+  app.post('/mcp/call', async (req: Request, res: Response): Promise<void> => {
+    try {
+      const { tool, parameters } = req.body as {
+        tool?: string;
+        parameters?: any;
+      };
+      
+      if (!tool || !parameters) {
+        res.status(400).json({ 
+          error: 'Missing required fields: tool and parameters' 
+        });
+        return;
+      }
+
+      // Validate the tool exists
+      const availableTools = [
+        'goodneighbor_api_call',
+        'search_posts', 
+        'create_post', 
+        'get_feeds', 
+        'create_feed', 
+        'get_profile', 
+        'update_profile',
+        'get_profile_board',
+        'create_profile_board',
+        'test_algolia_search'
+      ];
+      
+      if (!availableTools.includes(tool)) {
+        res.status(400).json({ 
+          error: `Unknown tool: ${tool}. Available tools: ${availableTools.join(', ')}` 
+        });
+        return;
+      }
+      
+      // Call the tool using the existing server handler
+      const toolRequest = {
+        method: 'tools/call',
+        params: {
+          name: tool,
+          arguments: parameters
+        }
+      };
+
+      // Execute the tool call
+      let result;
+      try {
+        // Generic API call tool
+        if (tool === 'goodneighbor_api_call') {
+          const { endpoint, method, data, params } = parameters;
+          result = await makeApiCall(endpoint, method, data, params);
+        }
+        // Search posts using Algolia proxy
+        else if (tool === 'search_posts') {
+          const { query, filters, hitsPerPage = 20, page = 0 } = parameters;
+          const searchParams = { query, filters, hitsPerPage, page };
+          result = await makeApiCall('search/proxy', 'POST', searchParams);
+        }
+        // Create post
+        else if (tool === 'create_post') {
+          const { title, content, tags, feedIds } = parameters;
+          const postData = {
+            title,
+            content,
+            tags: tags || [],
+            feedIds: feedIds || [],
+          };
+          result = await makeApiCall('posts/create', 'POST', postData);
+        }
+        // Get feeds
+        else if (tool === 'get_feeds') {
+          const { type, limit } = parameters;
+          const params: Record<string, any> = {};
+          if (type) params.type = type;
+          if (limit) params.limit = limit;
+          result = await makeApiCall('feeds', 'GET', undefined, params);
+        }
+        // Create feed
+        else if (tool === 'create_feed') {
+          const { name: feedName, description, type, isPublic, autoApproval } = parameters;
+          const feedData = {
+            name: feedName,
+            description,
+            type,
+            isPublic: isPublic ?? true,
+            autoApproval: autoApproval ?? false,
+          };
+          result = await makeApiCall('feeds/create', 'POST', feedData);
+        }
+        // Get profile
+        else if (tool === 'get_profile') {
+          const { username } = parameters;
+          result = await makeApiCall(`profile/get-by-username/${username}`, 'GET');
+        }
+        // Update profile
+        else if (tool === 'update_profile') {
+          const { type, data } = parameters;
+          const endpoint = type === 'public' ? 'profile/update-public' : 'profile/update-private';
+          result = await makeApiCall(endpoint, 'PUT', data);
+        }
+        // Get profile board
+        else if (tool === 'get_profile_board') {
+          const { userId } = parameters;
+          result = await makeApiCall(`profile-board/${userId}`, 'GET');
+        }
+        // Create profile board
+        else if (tool === 'create_profile_board') {
+          const { userId, name: boardName, widgets } = parameters;
+          const boardData = {
+            userId,
+            name: boardName,
+            widgets: widgets || [],
+          };
+          result = await makeApiCall('profile-board/create', 'POST', boardData);
+        }
+        // Test Algolia search
+        else if (tool === 'test_algolia_search') {
+          const { indexName, query } = parameters;
+          const testData = {
+            indexName,
+            query: query || 'test',
+          };
+          result = await makeApiCall('admin/debug/test-search', 'POST', testData);
+        }
+        else {
+          throw new Error(`Tool not implemented: ${tool}`);
+        }
+
+        // Extract the actual data from the MCP response format
+        if (result && result.content && result.content[0] && result.content[0].text) {
+          const mcpResponse = JSON.parse(result.content[0].text);
+          res.json({
+            success: true,
+            tool: tool,
+            data: mcpResponse.data || mcpResponse,
+            status: mcpResponse.status,
+            statusText: mcpResponse.statusText
+          });
+        } else {
+          res.json({
+            success: true,
+            tool: tool,
+            data: result
+          });
+        }
+
+      } catch (toolError) {
+        console.error(`Tool execution error for ${tool}:`, toolError);
+        const errorMessage = toolError instanceof Error ? toolError.message : 'Unknown tool error';
+        res.status(500).json({
+          success: false,
+          error: 'Tool execution failed',
+          message: errorMessage,
+          tool: tool,
+          parameters: parameters
+        });
+      }
+      
+    } catch (error) {
+      console.error('MCP tool call error:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      res.status(500).json({ 
+        success: false,
+        error: 'Internal server error',
+        message: errorMessage 
+      });
+    }
+  });
+
   // SSE endpoint for MCP
-  app.use('/sse', (req: Request, res: Response, next: NextFunction) => {
+  app.get('/sse', (req: Request, res: Response) => {
     const transport = new SSEServerTransport('/sse', res);
     server.connect(transport).catch(console.error);
   });
