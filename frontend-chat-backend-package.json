@@ -1,0 +1,37 @@
+{
+  "name": "goodneighbor-frontend-chat-backend",
+  "version": "1.0.0",
+  "description": "Backend server for frontend chat webapp using Good Neighbor MCP service account",
+  "main": "frontend-chat-backend-example.js",
+  "scripts": {
+    "start": "node frontend-chat-backend-example.js",
+    "dev": "nodemon frontend-chat-backend-example.js",
+    "test": "node test-frontend-chat-backend.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "google-auth-library": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "goodneighbor",
+    "mcp",
+    "chat",
+    "frontend",
+    "backend",
+    "google-cloud",
+    "service-account"
+  ],
+  "author": "Good Neighbor Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/goodneighbor-mcp"
+  }
+}

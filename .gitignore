@@ -9,6 +9,7 @@ build/
 dist/
 
 # Environment variables
+*.env
 .env
 .env.local
 .env.development.local
@@ -58,3 +59,4 @@ jspm_packages/
 
 # Yarn Integrity file
 .yarn-integrity
+goodneighbor-frontend-chat-key.json

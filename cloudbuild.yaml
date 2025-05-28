@@ -41,8 +41,8 @@ steps:
 
 # Substitutions for environment variables
 substitutions:
-  _DEBUG_API_KEY: 'your-api-key-here'
-  _GOODNEIGHBOR_BASE_URL: 'http://localhost:3001'
+  _DEBUG_API_KEY: 'EjnkGf7nq9vyLWq5F8Oo1xoNTdphfpAz'
+  _GOODNEIGHBOR_BASE_URL: 'https://goodneighbor.social'
 
 options:
   logging: CLOUD_LOGGING_ONLY
