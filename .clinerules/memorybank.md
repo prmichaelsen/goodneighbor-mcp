@@ -30,6 +30,7 @@
 8. `get_profile_board` - Get profile boards
 9. `create_profile_board` - Create profile boards
 10. `test_algolia_search` - Test search functionality
+11. `get_chat_sessions_by_username` - Fetch chat sessions by username for debugging
 
 ## Deployment Options
 1. **Local Development**: Uses stdio transport for local MCP clients
@@ -50,7 +51,12 @@
 - Automated deployment script with interactive configuration
 - Security best practices with Secret Manager integration
 
-## Recent Changes (2025-05-27)
+## Recent Changes (2025-06-03)
+- **Chat Debugging Tool**: Added `get_chat_sessions_by_username` tool for debugging chat sessions
+- **Test Script**: Created `test-chat-sessions.js` for testing the new chat debugging tool
+- **Documentation**: Updated README.md and memory bank with new tool information
+
+## Previous Changes (2025-05-27)
 - **Claude API Integration**: Added `/mcp/call` endpoint for direct Claude API integration
 - **Fixed TypeScript Errors**: Resolved all compilation issues in http-server.ts
 - **Comprehensive Testing**: Created full test suite with 7/7 tests passing

@@ -8,7 +8,9 @@ This MCP server acts as a proxy to all Good Neighbor API endpoints, allowing you
 
 ## Features
 
-- **API Proxy**: Access any Good Neighbor API route through the `goodneighbor_proxy` tool
+- **API Proxy**: Access any Good Neighbor API route through the `goodneighbor_api_call` tool
+- **Specialized Tools**: Purpose-built tools for common operations like searching posts, creating content, and managing profiles
+- **Chat Debugging**: Fetch chat sessions by username for debugging purposes
 - **Authentication**: Uses DEBUG_API_KEY for secure API access
 - **Flexible Requests**: Supports GET, POST, PUT, PATCH, DELETE methods
 - **Query Parameters**: Pass URL parameters for search and filtering
@@ -53,60 +55,91 @@ Add to your MCP client configuration:
 
 ### Available Tools
 
-#### `goodneighbor_proxy`
+#### `goodneighbor_api_call`
 
 Make requests to any Good Neighbor API endpoint.
 
 **Parameters:**
+- `endpoint` (required): API endpoint path (e.g., "search/proxy", "posts/create")
 - `method` (required): HTTP method (GET, POST, PUT, PATCH, DELETE)
-- `path` (required): API path (e.g., "search/proxy", "posts/create", "feeds")
-- `params` (optional): Query parameters as an object
 - `data` (optional): Request body data for POST/PUT/PATCH requests
+- `params` (optional): Query parameters as an object
+
+#### `get_chat_sessions_by_username`
+
+Fetch chat sessions by username for debugging purposes.
+
+**Parameters:**
+- `username` (required): Username to fetch chat sessions for
+- `includeMessages` (optional): Whether to include chat messages in the response (default: true)
 
 ### Examples
 
 #### Search for Posts via Algolia Proxy
 
 ```javascript
+// Using goodneighbor_api_call
 {
-  "method": "GET",
-  "path": "search/proxy",
-  "params": {
+  "endpoint": "search/proxy",
+  "method": "POST",
+  "data": {
     "query": "posts",
     "hitsPerPage": 10
   }
+}
+
+// Or using search_posts tool
+{
+  "query": "posts",
+  "hitsPerPage": 10
 }
 ```
 
 #### Create a New Post
 
 ```javascript
+// Using goodneighbor_api_call
 {
+  "endpoint": "posts/create",
   "method": "POST",
-  "path": "posts/create",
   "data": {
     "title": "Hello Neighbors",
     "content": "This is my first post!",
     "tags": ["introduction", "hello"]
   }
 }
+
+// Or using create_post tool
+{
+  "title": "Hello Neighbors",
+  "content": "This is my first post!",
+  "tags": ["introduction", "hello"]
+}
 ```
 
 #### Get Feeds
 
 ```javascript
+// Using goodneighbor_api_call
 {
-  "method": "GET",
-  "path": "feeds"
+  "endpoint": "feeds",
+  "method": "GET"
+}
+
+// Or using get_feeds tool
+{
+  "type": "user",
+  "limit": 10
 }
 ```
 
-#### Follow a Feed
+#### Get Chat Sessions by Username
 
 ```javascript
+// Using get_chat_sessions_by_username tool
 {
-  "method": "POST",
-  "path": "feeds/FEED_ID/follow"
+  "username": "patricmichaels",
+  "includeMessages": true
 }
 ```
 

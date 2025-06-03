@@ -258,6 +258,24 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           },
         },
       },
+      {
+        name: 'get_chat_sessions_by_username',
+        description: 'Fetch chat sessions by username for debugging purposes',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            username: {
+              type: 'string',
+              description: 'Username to fetch chat sessions for',
+            },
+            includeMessages: {
+              type: 'boolean',
+              description: 'Whether to include chat messages in the response (default: true)',
+            },
+          },
+          required: ['username'],
+        },
+      },
     ],
   };
 });
@@ -407,6 +425,90 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       return await makeApiCall('admin/debug/test-search', 'POST', testData);
     }
 
+    // Get chat sessions by username
+    if (name === 'get_chat_sessions_by_username') {
+      const { username, includeMessages = true } = args as {
+        username: string;
+        includeMessages?: boolean;
+      };
+
+      // Step 1: Get the user's profile to find their userId
+      const profileResponse = await makeApiCall(`profile/get-by-username/${username}`, 'GET');
+      
+      // Parse the profile response
+      const profileResponseText = profileResponse.content[0].text;
+      const profileData = JSON.parse(profileResponseText);
+      
+      if (profileData.status !== 200 || !profileData.data.profile) {
+        return {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify({
+                error: 'User not found',
+                username,
+              }, null, 2),
+            },
+          ],
+          isError: true,
+        };
+      }
+      
+      const userId = profileData.data.profile.userId;
+      
+      // Step 2: Query chat sessions for this user
+      // First, get all sessions
+      const sessionsResponse = await makeApiCall('chat/sessions', 'GET', undefined, {
+        userId,
+      });
+      
+      // Parse the sessions response
+      const sessionsResponseText = sessionsResponse.content[0].text;
+      const sessionsData = JSON.parse(sessionsResponseText);
+      
+      // Step 3: If includeMessages is true, get messages for each session
+      if (includeMessages && sessionsData.status === 200 && sessionsData.data.sessionId) {
+        const messagesResponse = await makeApiCall('chat/messages', 'GET', undefined, {
+          sessionId: sessionsData.data.sessionId,
+        });
+        
+        // Parse the messages response
+        const messagesResponseText = messagesResponse.content[0].text;
+        const messagesData = JSON.parse(messagesResponseText);
+        
+        // Combine sessions with messages
+        return {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify({
+                username,
+                userId,
+                sessions: {
+                  ...sessionsData.data,
+                  messages: messagesData.data.messages,
+                },
+              }, null, 2),
+            },
+          ],
+        };
+      }
+      
+      // Return just the sessions if includeMessages is false
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({
+              username,
+              userId,
+              sessions: sessionsData.data,
+            }, null, 2),
+          },
+        ],
+      };
+    }
+
     throw new Error(`Unknown tool: ${name}`);
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
@@ -545,7 +647,8 @@ async function main() {
         'update_profile',
         'get_profile_board',
         'create_profile_board',
-        'test_algolia_search'
+        'test_algolia_search',
+        'get_chat_sessions_by_username'
       ];
       
       if (!availableTools.includes(tool)) {
@@ -643,6 +746,86 @@ async function main() {
             query: query || 'test',
           };
           result = await makeApiCall('admin/debug/test-search', 'POST', testData);
+        }
+        // Get chat sessions by username
+        else if (tool === 'get_chat_sessions_by_username') {
+          const { username, includeMessages = true } = parameters;
+          
+          // Step 1: Get the user's profile to find their userId
+          const profileResponse = await makeApiCall(`profile/get-by-username/${username}`, 'GET');
+          
+          // Parse the profile response
+          const profileResponseText = profileResponse.content[0].text;
+          const profileData = JSON.parse(profileResponseText);
+          
+          if (profileData.status !== 200 || !profileData.data.profile) {
+            result = {
+              content: [
+                {
+                  type: 'text',
+                  text: JSON.stringify({
+                    error: 'User not found',
+                    username,
+                  }, null, 2),
+                },
+              ],
+              isError: true,
+            };
+          } else {
+            const userId = profileData.data.profile.userId;
+            
+            // Step 2: Query chat sessions for this user
+            // First, get all sessions
+            const sessionsResponse = await makeApiCall('chat/sessions', 'GET', undefined, {
+              userId,
+            });
+            
+            // Parse the sessions response
+            const sessionsResponseText = sessionsResponse.content[0].text;
+            const sessionsData = JSON.parse(sessionsResponseText);
+            
+            // Step 3: If includeMessages is true, get messages for each session
+            if (includeMessages && sessionsData.status === 200 && sessionsData.data.sessionId) {
+              const messagesResponse = await makeApiCall('chat/messages', 'GET', undefined, {
+                sessionId: sessionsData.data.sessionId,
+              });
+              
+              // Parse the messages response
+              const messagesResponseText = messagesResponse.content[0].text;
+              const messagesData = JSON.parse(messagesResponseText);
+              
+              // Combine sessions with messages
+              result = {
+                content: [
+                  {
+                    type: 'text',
+                    text: JSON.stringify({
+                      username,
+                      userId,
+                      sessions: {
+                        ...sessionsData.data,
+                        messages: messagesData.data.messages,
+                      },
+                    }, null, 2),
+                  },
+                ],
+              };
+            } else {
+              // Return just the sessions if includeMessages is false
+              result = {
+                content: [
+                  {
+                    type: 'text',
+                    text: JSON.stringify({
+                      username,
+                      userId,
+                      sessions: sessionsData.data,
+                    }, null, 2),
+                  },
+                ],
+              };
+            }
+          }
         }
         else {
           throw new Error(`Tool not implemented: ${tool}`);
