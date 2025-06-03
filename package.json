@@ -11,7 +11,7 @@
     "build": "npx tsc && chmod +x build/index.js && chmod +x build/http-server.js",
     "start": "node build/http-server.js",
     "start:stdio": "node build/index.js",
-    "dev": "npx tsc && node build/http-server.js",
+    "dev": "nodemon --watch src --ext ts --exec \"npx tsc && node build/http-server.js\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -28,10 +28,15 @@
     "@types/express": "^5.0.2",
     "axios": "^1.6.0",
     "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
     "express": "^5.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
     "typescript": "^5.8.3"
   }
 }
