@@ -9,6 +9,10 @@ import {
 import axios from 'axios';
 import express, { Request, Response } from 'express';
 import cors from 'cors';
+import dotenv from 'dotenv';
+
+// Load environment variables from .env file
+dotenv.config();
 
 const DEBUG_API_KEY = process.env.DEBUG_API_KEY;
 const GOODNEIGHBOR_BASE_URL = process.env.GOODNEIGHBOR_BASE_URL || 'http://localhost:3001';
