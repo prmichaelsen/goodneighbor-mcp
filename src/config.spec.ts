@@ -13,7 +13,7 @@ describe('loadMcpConfig', () => {
 
   it('loads config from environment variables', () => {
     process.env.FIREBASE_PROJECT_ID = 'test-project';
-    process.env.ALGOLIA_APP_ID = 'test-algolia';
+    process.env.ALGOLIA_APPLICATION_ID = 'test-algolia';
     process.env.ALGOLIA_ADMIN_API_KEY = 'admin-key';
     process.env.ALGOLIA_SEARCH_API_KEY = 'search-key';
 
@@ -27,7 +27,7 @@ describe('loadMcpConfig', () => {
 
   it('uses defaults for optional env vars', () => {
     process.env.FIREBASE_PROJECT_ID = 'test-project';
-    process.env.ALGOLIA_APP_ID = 'test-algolia';
+    process.env.ALGOLIA_APPLICATION_ID = 'test-algolia';
     process.env.ALGOLIA_ADMIN_API_KEY = 'admin-key';
     process.env.ALGOLIA_SEARCH_API_KEY = 'search-key';
 
@@ -42,25 +42,25 @@ describe('loadMcpConfig', () => {
 
   it('throws when FIREBASE_PROJECT_ID is missing', () => {
     delete process.env.FIREBASE_PROJECT_ID;
-    process.env.ALGOLIA_APP_ID = 'test-algolia';
+    process.env.ALGOLIA_APPLICATION_ID = 'test-algolia';
     process.env.ALGOLIA_ADMIN_API_KEY = 'admin-key';
     process.env.ALGOLIA_SEARCH_API_KEY = 'search-key';
 
     expect(() => loadMcpConfig()).toThrow('FIREBASE_PROJECT_ID');
   });
 
-  it('throws when ALGOLIA_APP_ID is missing', () => {
+  it('throws when ALGOLIA_APPLICATION_ID is missing', () => {
     process.env.FIREBASE_PROJECT_ID = 'test-project';
-    delete process.env.ALGOLIA_APP_ID;
+    delete process.env.ALGOLIA_APPLICATION_ID;
     process.env.ALGOLIA_ADMIN_API_KEY = 'admin-key';
     process.env.ALGOLIA_SEARCH_API_KEY = 'search-key';
 
-    expect(() => loadMcpConfig()).toThrow('ALGOLIA_APP_ID');
+    expect(() => loadMcpConfig()).toThrow('ALGOLIA_APPLICATION_ID');
   });
 
   it('reads optional FIREBASE_SERVICE_ACCOUNT_KEY', () => {
     process.env.FIREBASE_PROJECT_ID = 'test-project';
-    process.env.ALGOLIA_APP_ID = 'test-algolia';
+    process.env.ALGOLIA_APPLICATION_ID = 'test-algolia';
     process.env.ALGOLIA_ADMIN_API_KEY = 'admin-key';
     process.env.ALGOLIA_SEARCH_API_KEY = 'search-key';
     process.env.FIREBASE_SERVICE_ACCOUNT_KEY = '{"type":"service_account"}';
@@ -72,7 +72,7 @@ describe('loadMcpConfig', () => {
 
   it('parses PORT as integer', () => {
     process.env.FIREBASE_PROJECT_ID = 'test-project';
-    process.env.ALGOLIA_APP_ID = 'test-algolia';
+    process.env.ALGOLIA_APPLICATION_ID = 'test-algolia';
     process.env.ALGOLIA_ADMIN_API_KEY = 'admin-key';
     process.env.ALGOLIA_SEARCH_API_KEY = 'search-key';
     process.env.PORT = '8080';
@@ -104,7 +104,7 @@ describe('validateConfig', () => {
 
   it('throws when algolia.appId is empty', () => {
     const config = { ...validConfig, algolia: { ...validConfig.algolia, appId: '' } };
-    expect(() => validateConfig(config)).toThrow('ALGOLIA_APP_ID');
+    expect(() => validateConfig(config)).toThrow('ALGOLIA_APPLICATION_ID');
   });
 
   it('throws listing all missing vars', () => {
@@ -113,6 +113,6 @@ describe('validateConfig', () => {
       firebase: { projectId: '' },
       algolia: { ...validConfig.algolia, appId: '', adminApiKey: '' },
     };
-    expect(() => validateConfig(config)).toThrow(/FIREBASE_PROJECT_ID.*ALGOLIA_APP_ID.*ALGOLIA_ADMIN_API_KEY/);
+    expect(() => validateConfig(config)).toThrow(/FIREBASE_PROJECT_ID.*ALGOLIA_APPLICATION_ID.*ALGOLIA_ADMIN_API_KEY/);
   });
 });

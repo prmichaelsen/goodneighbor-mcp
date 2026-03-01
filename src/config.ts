@@ -35,7 +35,7 @@ export function loadMcpConfig(): McpConfig {
       serviceAccountKey: process.env.FIREBASE_SERVICE_ACCOUNT_KEY,
     },
     algolia: {
-      appId: requireEnv('ALGOLIA_APP_ID'),
+      appId: requireEnv('ALGOLIA_APPLICATION_ID'),
       adminApiKey: requireEnv('ALGOLIA_ADMIN_API_KEY'),
       searchApiKey: requireEnv('ALGOLIA_SEARCH_API_KEY'),
       indexName: process.env.ALGOLIA_INDEX_NAME ?? 'goodneighbor',
@@ -62,7 +62,7 @@ export function validateConfig(config: McpConfig): void {
   const missing: string[] = [];
 
   if (!config.firebase.projectId) missing.push('FIREBASE_PROJECT_ID');
-  if (!config.algolia.appId) missing.push('ALGOLIA_APP_ID');
+  if (!config.algolia.appId) missing.push('ALGOLIA_APPLICATION_ID');
   if (!config.algolia.adminApiKey) missing.push('ALGOLIA_ADMIN_API_KEY');
   if (!config.algolia.searchApiKey) missing.push('ALGOLIA_SEARCH_API_KEY');
 

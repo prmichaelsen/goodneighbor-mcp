@@ -8,7 +8,7 @@ Multi-tenant MCP server for Good Neighbor community platform
 
 ```bash
 # Standalone (stdio transport)
-FIREBASE_PROJECT_ID=xxx ALGOLIA_APP_ID=xxx npm start
+FIREBASE_PROJECT_ID=xxx ALGOLIA_APPLICATION_ID=xxx npm start
 
 # With mcp-auth (OAuth, SSE transport)
 npm run start:auth

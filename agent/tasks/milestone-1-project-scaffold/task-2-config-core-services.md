@@ -29,7 +29,7 @@ export function loadMcpConfig(): McpConfig { ... }
 export function validateConfig(config: McpConfig): void { ... }
 ```
 
-Fail fast on missing required vars (FIREBASE_PROJECT_ID, ALGOLIA_APP_ID, etc.).
+Fail fast on missing required vars (FIREBASE_PROJECT_ID, ALGOLIA_APPLICATION_ID, etc.).
 
 ### 2. Create `src/core-services.ts`
 
