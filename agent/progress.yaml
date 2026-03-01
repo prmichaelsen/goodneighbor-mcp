@@ -19,7 +19,7 @@ milestones:
     title: MCP Tool Handlers
     status: in_progress
     tasks_total: 4
-    tasks_completed: 1
+    tasks_completed: 2
     estimated_days: 2
     dependencies: [M1]
 
@@ -65,7 +65,8 @@ tasks:
       dependencies: [3]
     - id: 5
       title: Profile & search tool handlers (4 tools)
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-2-mcp-tools/task-5-profile-search-tools.md
       estimated_hours: 3
       dependencies: [3]
@@ -110,8 +111,8 @@ documentation:
 
 progress:
   planning: 100
-  implementation: 45
-  overall: 50
+  implementation: 55
+  overall: 60
 
 recent_work:
   - date: 2026-03-01
