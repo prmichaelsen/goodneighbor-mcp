@@ -6,28 +6,124 @@ project:
   description: |
     Multi-tenant MCP server for Good Neighbor community platform
 
-milestones: []
+milestones:
+  - id: M1
+    title: Project Scaffold & Core Services Bridge
+    status: not_started
+    tasks_total: 3
+    tasks_completed: 0
+    estimated_days: 2
+    dependencies: []
 
-tasks: {}
+  - id: M2
+    title: MCP Tool Handlers
+    status: not_started
+    tasks_total: 4
+    tasks_completed: 0
+    estimated_days: 2
+    dependencies: [M1]
+
+  - id: M3
+    title: OAuth, Adapter & Build
+    status: not_started
+    tasks_total: 3
+    tasks_completed: 0
+    estimated_days: 2
+    dependencies: [M1, M2]
+
+tasks:
+  milestone_1:
+    - id: 1
+      title: Project setup & dependencies
+      status: not_started
+      file: agent/tasks/milestone-1-project-scaffold/task-1-project-setup.md
+      estimated_hours: 3
+      dependencies: []
+    - id: 2
+      title: Config loader & core services bridge
+      status: not_started
+      file: agent/tasks/milestone-1-project-scaffold/task-2-config-core-services.md
+      estimated_hours: 3
+      dependencies: [1]
+    - id: 3
+      title: Server factory & stdio transport
+      status: not_started
+      file: agent/tasks/milestone-1-project-scaffold/task-3-server-factory-stdio.md
+      estimated_hours: 3
+      dependencies: [2]
+
+  milestone_2:
+    - id: 4
+      title: Content & feed tool handlers (7 tools)
+      status: not_started
+      file: agent/tasks/milestone-2-mcp-tools/task-4-content-feed-tools.md
+      estimated_hours: 4
+      dependencies: [3]
+    - id: 5
+      title: Profile & search tool handlers (4 tools)
+      status: not_started
+      file: agent/tasks/milestone-2-mcp-tools/task-5-profile-search-tools.md
+      estimated_hours: 3
+      dependencies: [3]
+    - id: 6
+      title: Compound & comment tool handlers (5 tools)
+      status: not_started
+      file: agent/tasks/milestone-2-mcp-tools/task-6-compound-comment-tools.md
+      estimated_hours: 3
+      dependencies: [3]
+    - id: 7
+      title: Tool registry & integration
+      status: not_started
+      file: agent/tasks/milestone-2-mcp-tools/task-7-tool-registry-integration.md
+      estimated_hours: 2
+      dependencies: [4, 5, 6]
+
+  milestone_3:
+    - id: 8
+      title: mcp-auth OAuth integration
+      status: not_started
+      file: agent/tasks/milestone-3-oauth-adapter-build/task-8-mcp-auth-integration.md
+      estimated_hours: 3
+      dependencies: [7]
+    - id: 9
+      title: Build pipeline & package exports
+      status: not_started
+      file: agent/tasks/milestone-3-oauth-adapter-build/task-9-build-exports.md
+      estimated_hours: 2
+      dependencies: [8]
+    - id: 10
+      title: CHANGELOG & publish preparation
+      status: not_started
+      file: agent/tasks/milestone-3-oauth-adapter-build/task-10-changelog-publish-prep.md
+      estimated_hours: 1
+      dependencies: [9]
 
 documentation:
-  design_documents: 0
-  milestone_documents: 0
+  design_documents: 2
+  milestone_documents: 3
   pattern_documents: 0
-  task_documents: 0
+  task_documents: 10
 
 progress:
-  planning: 0
+  planning: 100
   implementation: 0
-  overall: 0
+  overall: 10
 
-recent_work: []
+recent_work:
+  - date: 2026-03-01
+    items:
+      - "Created project with ACP"
+      - "Planned 3 milestones, 10 tasks based on remember-mcp architecture"
 
 next_steps:
-  - Define project requirements in agent/design/requirements.md
-  - Plan milestones and tasks with @acp.plan
-  - Start development with @acp.proceed
+  - "M1: Set up project, config, core-services bridge, server factory"
+  - "M2: Implement 16 MCP tool handlers"
+  - "M3: Wire OAuth via mcp-auth, finalize build, publish prep"
 
-notes: []
+notes:
+  - "Architecture follows remember-mcp pattern exactly"
+  - "goodneighbor-core provides all business logic — MCP layer is thin"
+  - "16 tools map to 6 services + 3 compound web use-cases"
+  - "Firebase JWT validation via mcp-auth JWTAuthProvider"
 
 current_blockers: []
