@@ -11,7 +11,7 @@ milestones:
     title: Project Scaffold & Core Services Bridge
     status: in_progress
     tasks_total: 3
-    tasks_completed: 1
+    tasks_completed: 2
     estimated_days: 2
     dependencies: []
 
@@ -42,7 +42,8 @@ tasks:
       dependencies: []
     - id: 2
       title: Config loader & core services bridge
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-1-project-scaffold/task-2-config-core-services.md
       estimated_hours: 3
       dependencies: [1]
@@ -107,8 +108,8 @@ documentation:
 
 progress:
   planning: 100
-  implementation: 10
-  overall: 20
+  implementation: 20
+  overall: 30
 
 recent_work:
   - date: 2026-03-01
@@ -117,10 +118,11 @@ recent_work:
       - "Planned 3 milestones, 10 tasks based on remember-mcp architecture"
       - "Ran @acp-init — full context loaded, no source code yet, ready for task-1"
       - "Task 1 complete: package.json, tsconfig, esbuild, jest, src/ structure"
+      - "Task 2 complete: config.spec.ts (10 tests), core-services.spec.ts (5 tests)"
 
 next_steps:
-  - "Task 2: Implement config loader and core-services bridge with tests"
-  - "Task 3: Server factory and stdio transport"
+  - "Task 3: Server factory and stdio transport with tests"
+  - "M2: Implement 16 MCP tool handlers"
   - "M2: Implement 16 MCP tool handlers"
   - "M3: Wire OAuth via mcp-auth, finalize build, publish prep"
 
