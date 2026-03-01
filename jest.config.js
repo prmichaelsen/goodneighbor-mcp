@@ -19,6 +19,7 @@ export default {
     '^(\\.{1,2}/.*)\\.js$': '$1',
     '^@prmichaelsen/goodneighbor-core$': '<rootDir>/node_modules/@prmichaelsen/goodneighbor-core/dist/index.js',
     '^@prmichaelsen/goodneighbor-core/(.*)$': '<rootDir>/node_modules/@prmichaelsen/goodneighbor-core/dist/$1/index.js',
+    '^@prmichaelsen/mcp-auth$': '<rootDir>/node_modules/@prmichaelsen/mcp-auth/dist/index.js',
   },
   transformIgnorePatterns: [
     'node_modules/(?!(@prmichaelsen/goodneighbor-core)/)',

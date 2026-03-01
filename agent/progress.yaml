@@ -25,9 +25,9 @@ milestones:
 
   - id: M3
     title: OAuth, Adapter & Build
-    status: not_started
+    status: in_progress
     tasks_total: 3
-    tasks_completed: 0
+    tasks_completed: 1
     estimated_days: 2
     dependencies: [M1, M2]
 
@@ -88,7 +88,8 @@ tasks:
   milestone_3:
     - id: 8
       title: mcp-auth OAuth integration
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-3-oauth-adapter-build/task-8-mcp-auth-integration.md
       estimated_hours: 3
       dependencies: [7]
@@ -113,8 +114,8 @@ documentation:
 
 progress:
   planning: 100
-  implementation: 75
-  overall: 80
+  implementation: 85
+  overall: 85
 
 recent_work:
   - date: 2026-03-01
@@ -127,6 +128,7 @@ recent_work:
       - "Task 3 complete: server-factory.spec.ts (5 tests), M1 milestone complete"
       - "Task 4 complete: content.ts (4 tools), feeds.ts (3 tools), 15 new tests"
       - "Tasks 5-7 complete: profiles, search, compound, comments, registry — 65 tests total"
+      - "Task 8 complete: auth.spec.ts (5 tests), mcp-auth wrapServer integration"
 
 next_steps:
   - "M3: Wire OAuth via mcp-auth, finalize build, publish prep (tasks 8-10)"
