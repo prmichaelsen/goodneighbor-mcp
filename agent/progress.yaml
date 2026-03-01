@@ -19,7 +19,7 @@ milestones:
     title: MCP Tool Handlers
     status: in_progress
     tasks_total: 4
-    tasks_completed: 2
+    tasks_completed: 3
     estimated_days: 2
     dependencies: [M1]
 
@@ -72,7 +72,8 @@ tasks:
       dependencies: [3]
     - id: 6
       title: Compound & comment tool handlers (5 tools)
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-2-mcp-tools/task-6-compound-comment-tools.md
       estimated_hours: 3
       dependencies: [3]
