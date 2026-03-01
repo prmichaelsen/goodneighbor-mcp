@@ -17,9 +17,9 @@ milestones:
 
   - id: M2
     title: MCP Tool Handlers
-    status: in_progress
+    status: completed
     tasks_total: 4
-    tasks_completed: 3
+    tasks_completed: 4
     estimated_days: 2
     dependencies: [M1]
 
@@ -79,7 +79,8 @@ tasks:
       dependencies: [3]
     - id: 7
       title: Tool registry & integration
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-2-mcp-tools/task-7-tool-registry-integration.md
       estimated_hours: 2
       dependencies: [4, 5, 6]
@@ -112,8 +113,8 @@ documentation:
 
 progress:
   planning: 100
-  implementation: 55
-  overall: 60
+  implementation: 75
+  overall: 80
 
 recent_work:
   - date: 2026-03-01
@@ -125,12 +126,10 @@ recent_work:
       - "Task 2 complete: config.spec.ts (10 tests), core-services.spec.ts (5 tests)"
       - "Task 3 complete: server-factory.spec.ts (5 tests), M1 milestone complete"
       - "Task 4 complete: content.ts (4 tools), feeds.ts (3 tools), 15 new tests"
+      - "Tasks 5-7 complete: profiles, search, compound, comments, registry — 65 tests total"
 
 next_steps:
-  - "M2: Implement 16 MCP tool handlers (tasks 4-7)"
-  - "M3: Wire OAuth, finalize build, publish prep"
-  - "M2: Implement 16 MCP tool handlers"
-  - "M3: Wire OAuth via mcp-auth, finalize build, publish prep"
+  - "M3: Wire OAuth via mcp-auth, finalize build, publish prep (tasks 8-10)"
 
 notes:
   - "Architecture follows remember-mcp pattern exactly"
