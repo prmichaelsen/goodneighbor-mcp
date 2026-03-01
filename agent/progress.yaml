@@ -2,7 +2,7 @@ project:
   name: goodneighbor-mcp
   version: 0.1.0
   started: 2026-03-01
-  status: in_progress
+  status: completed
   description: |
     Multi-tenant MCP server for Good Neighbor community platform
 
@@ -25,9 +25,9 @@ milestones:
 
   - id: M3
     title: OAuth, Adapter & Build
-    status: in_progress
+    status: completed
     tasks_total: 3
-    tasks_completed: 1
+    tasks_completed: 3
     estimated_days: 2
     dependencies: [M1, M2]
 
@@ -95,13 +95,15 @@ tasks:
       dependencies: [7]
     - id: 9
       title: Build pipeline & package exports
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-3-oauth-adapter-build/task-9-build-exports.md
       estimated_hours: 2
       dependencies: [8]
     - id: 10
       title: CHANGELOG & publish preparation
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-3-oauth-adapter-build/task-10-changelog-publish-prep.md
       estimated_hours: 1
       dependencies: [9]
@@ -114,8 +116,8 @@ documentation:
 
 progress:
   planning: 100
-  implementation: 85
-  overall: 85
+  implementation: 100
+  overall: 100
 
 recent_work:
   - date: 2026-03-01
@@ -129,9 +131,10 @@ recent_work:
       - "Task 4 complete: content.ts (4 tools), feeds.ts (3 tools), 15 new tests"
       - "Tasks 5-7 complete: profiles, search, compound, comments, registry — 65 tests total"
       - "Task 8 complete: auth.spec.ts (5 tests), mcp-auth wrapServer integration"
+      - "Tasks 9-10 complete: build verified, CHANGELOG, LICENSE, all milestones done"
 
 next_steps:
-  - "M3: Wire OAuth via mcp-auth, finalize build, publish prep (tasks 8-10)"
+  - "npm publish"
 
 notes:
   - "Architecture follows remember-mcp pattern exactly"
