@@ -9,9 +9,9 @@ project:
 milestones:
   - id: M1
     title: Project Scaffold & Core Services Bridge
-    status: in_progress
+    status: completed
     tasks_total: 3
-    tasks_completed: 2
+    tasks_completed: 3
     estimated_days: 2
     dependencies: []
 
@@ -49,7 +49,8 @@ tasks:
       dependencies: [1]
     - id: 3
       title: Server factory & stdio transport
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-1-project-scaffold/task-3-server-factory-stdio.md
       estimated_hours: 3
       dependencies: [2]
@@ -108,8 +109,8 @@ documentation:
 
 progress:
   planning: 100
-  implementation: 20
-  overall: 30
+  implementation: 30
+  overall: 40
 
 recent_work:
   - date: 2026-03-01
@@ -119,10 +120,11 @@ recent_work:
       - "Ran @acp-init — full context loaded, no source code yet, ready for task-1"
       - "Task 1 complete: package.json, tsconfig, esbuild, jest, src/ structure"
       - "Task 2 complete: config.spec.ts (10 tests), core-services.spec.ts (5 tests)"
+      - "Task 3 complete: server-factory.spec.ts (5 tests), M1 milestone complete"
 
 next_steps:
-  - "Task 3: Server factory and stdio transport with tests"
-  - "M2: Implement 16 MCP tool handlers"
+  - "M2: Implement 16 MCP tool handlers (tasks 4-7)"
+  - "M3: Wire OAuth, finalize build, publish prep"
   - "M2: Implement 16 MCP tool handlers"
   - "M3: Wire OAuth via mcp-auth, finalize build, publish prep"
 
