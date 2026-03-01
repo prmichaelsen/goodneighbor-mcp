@@ -17,9 +17,9 @@ milestones:
 
   - id: M2
     title: MCP Tool Handlers
-    status: not_started
+    status: in_progress
     tasks_total: 4
-    tasks_completed: 0
+    tasks_completed: 1
     estimated_days: 2
     dependencies: [M1]
 
@@ -58,7 +58,8 @@ tasks:
   milestone_2:
     - id: 4
       title: Content & feed tool handlers (7 tools)
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-2-mcp-tools/task-4-content-feed-tools.md
       estimated_hours: 4
       dependencies: [3]
@@ -109,8 +110,8 @@ documentation:
 
 progress:
   planning: 100
-  implementation: 30
-  overall: 40
+  implementation: 45
+  overall: 50
 
 recent_work:
   - date: 2026-03-01
@@ -121,6 +122,7 @@ recent_work:
       - "Task 1 complete: package.json, tsconfig, esbuild, jest, src/ structure"
       - "Task 2 complete: config.spec.ts (10 tests), core-services.spec.ts (5 tests)"
       - "Task 3 complete: server-factory.spec.ts (5 tests), M1 milestone complete"
+      - "Task 4 complete: content.ts (4 tools), feeds.ts (3 tools), 15 new tests"
 
 next_steps:
   - "M2: Implement 16 MCP tool handlers (tasks 4-7)"
