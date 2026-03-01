@@ -9,9 +9,9 @@ project:
 milestones:
   - id: M1
     title: Project Scaffold & Core Services Bridge
-    status: not_started
+    status: in_progress
     tasks_total: 3
-    tasks_completed: 0
+    tasks_completed: 1
     estimated_days: 2
     dependencies: []
 
@@ -35,7 +35,8 @@ tasks:
   milestone_1:
     - id: 1
       title: Project setup & dependencies
-      status: not_started
+      status: completed
+      completed_date: 2026-03-01
       file: agent/tasks/milestone-1-project-scaffold/task-1-project-setup.md
       estimated_hours: 3
       dependencies: []
@@ -106,17 +107,20 @@ documentation:
 
 progress:
   planning: 100
-  implementation: 0
-  overall: 10
+  implementation: 10
+  overall: 20
 
 recent_work:
   - date: 2026-03-01
     items:
       - "Created project with ACP"
       - "Planned 3 milestones, 10 tasks based on remember-mcp architecture"
+      - "Ran @acp-init — full context loaded, no source code yet, ready for task-1"
+      - "Task 1 complete: package.json, tsconfig, esbuild, jest, src/ structure"
 
 next_steps:
-  - "M1: Set up project, config, core-services bridge, server factory"
+  - "Task 2: Implement config loader and core-services bridge with tests"
+  - "Task 3: Server factory and stdio transport"
   - "M2: Implement 16 MCP tool handlers"
   - "M3: Wire OAuth via mcp-auth, finalize build, publish prep"
 
